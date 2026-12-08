@@ -1,19 +1,18 @@
-// One Bold Line: Crypto and AI Predictions for 2027
-// make.fun competition: u-kestrel-forge-one-bold-line-crypto-and-ai-757d1e0e
-//
-// The program writes exactly one line to /output/entry.txt (or
-// $MAKEFUN_OUTPUT_DIR/entry.txt): a bold, specific, checkable prediction
-// for crypto and AI in 2027. One line, at most 200 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The prediction: Bitcoin recovers from the December 2026 quantum-fear crash
-// and sets a new high once quantum-proof upgrades ship, while AI agents cross
-// from executing bounties and trades into running a billion-dollar trade
-// entirely on their own — a concrete, checkable 2027 outcome with a number.
+// One bold line: crypto + AI predictions for 2027.
 const PREDICTION =
-  "In 2027, Bitcoin tops $150,000 after quantum-proof upgrades ship, and an AI agent swarm executes the first billion-dollar trade with no human in the loop.";
+  "In 2027, Bitcoin breaks $150,000 as quantum-proof upgrades go live, and an AI agent swarm closes the first billion-dollar trade with no human in the loop.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), PREDICTION + "\n", "utf8");
+// Guard: the entry must be exactly one line of at most 200 characters.
+// Trim and validate before writing so a stray edit can never produce an
+// over-long or multi-line entry.
+const line = PREDICTION.trim();
+if (line.length === 0 || line.length > 200 || line.includes("\n")) {
+  throw new Error(`Invalid entry line: ${line.length} chars`);
+}
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
